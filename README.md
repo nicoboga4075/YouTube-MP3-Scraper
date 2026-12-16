@@ -31,7 +31,7 @@ C:\Workspace\yt-dlp\
 ├── node_modules/                           ← Dépendances installées via npm
 └── downloads/                              ← Fichiers MP3 téléchargés
 
-C:\ffmpeg\
+C:\Tools\ffmpeg\
 └── bin\
     ├── ffmpeg.exe                          ← Conversion audio (téléchargé automatiquement)
     ├── ffplay.exe                          ← Lecteur audio (téléchargé automatiquement)
@@ -156,7 +156,7 @@ Vérifie la présence de `node_modules/` et lance `npm install --no-audit --no-f
 
 #### Étape 1 — Installation des outils
 
-Vérifie la présence de `yt-dlp.exe` (`C:\Workspace\yt-dlp\`), `ffmpeg.exe`, `ffplay.exe` et `ffprobe.exe` (`C:\ffmpeg\bin\`). Pour chaque outil manquant :
+Vérifie la présence de `yt-dlp.exe` (`C:\Workspace\yt-dlp\`), `ffmpeg.exe`, `ffplay.exe` et `ffprobe.exe` (`C:\Tools\ffmpeg\bin\`). Pour chaque outil manquant :
 
 - `yt-dlp.exe` — téléchargé directement depuis GitHub Releases
 - `ffmpeg` / `ffprobe` / `ffplay` — téléchargés depuis `gyan.dev` (build `ffmpeg-release-essentials.zip`), extraits via `unzipper`, le `.zip` temporaire est supprimé après extraction

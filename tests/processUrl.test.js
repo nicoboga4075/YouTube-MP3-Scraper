@@ -5,7 +5,7 @@ const assert = require("node:assert/strict");
 const { freshHost } = require("./helpers/env.js");
 
 const YT_DLP = "C:\\Workspace\\yt-dlp\\yt-dlp.exe";
-const FFMPEG = "C:\\ffmpeg\\bin\\ffmpeg.exe";
+const FFMPEG = "C:\\Tools\\ffmpeg\\bin\\ffmpeg.exe";
 const URL = "https://www.youtube.com/watch?v=abc123";
 const DOWNLOADED_PATH = "C:\\Workspace\\yt-dlp\\downloads\\Test Song.mp3";
 
