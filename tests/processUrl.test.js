@@ -4,10 +4,10 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { freshHost } = require("./helpers/env.js");
 
-const YT_DLP = "C:\\yt-dlp\\yt-dlp.exe";
+const YT_DLP = "C:\\Workspace\\yt-dlp\\yt-dlp.exe";
 const FFMPEG = "C:\\ffmpeg\\bin\\ffmpeg.exe";
 const URL = "https://www.youtube.com/watch?v=abc123";
-const DOWNLOADED_PATH = "C:\\yt-dlp\\downloads\\Test Song.mp3";
+const DOWNLOADED_PATH = "C:\\Workspace\\yt-dlp\\downloads\\Test Song.mp3";
 
 function musicInfo(overrides = {}) {
     return JSON.stringify({

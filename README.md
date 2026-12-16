@@ -7,7 +7,7 @@ Extension Chrome qui communique avec un host Node.js local pour télécharger de
 ## 📁 Structure du projet
 
 ```
-C:\yt-dlp\
+C:\Workspace\yt-dlp\
 ├── manifest.json                           ← Configuration de l'extension Chrome (MV3)
 ├── background.js                           ← Service worker : pont popup ↔ host natif
 ├── popup.html                              ← Interface utilisateur de l'extension
@@ -73,7 +73,7 @@ Tous les messages typés du host (`DOWNLOAD_START`, `DOWNLOAD_DONE`, `DOWNLOAD_S
 Interface de style terminal composée de plusieurs zones :
 
 - **Titlebar** — affiche le nom de l'extension avec un bouton **✕ Close**
-- **App header** — informations de version : auteur, répertoire d'installation (`C:\yt-dlp`), numéro de version et date de release
+- **App header** — informations de version : auteur, répertoire d'installation (`C:\Workspace\yt-dlp`), numéro de version et date de release
 - **Bouton Scan** — pleine largeur, avec sous-titre descriptif
 - **Terminal** (`#outputTerminal`) — zone de texte en lecture seule affichant les logs en temps réel, stylisée avec trois points de couleur (rouge, jaune, vert) et un label `Node · Chrome`
 - **Status** (`#statusTerminal`) — ligne d'état sous le terminal (ex : `Status: Idle`, `Status: Scanning…`)
@@ -113,7 +113,7 @@ L'utilisateur clique **Scan** sur une playlist, attend la fin de la collecte, pu
 
 ### Mode 3 — Depuis `urls.txt` (session précédente)
 
-Le terminal est vide ou ne contient pas d'URLs YouTube valides. Le popup envoie `{ command: "install" }` sans le champ `urls`. Le host détecte l'absence du champ, lit `C:\yt-dlp\urls.txt` depuis le disque et traite chaque ligne. Si le fichier est introuvable, une erreur explicite est renvoyée au popup.
+Le terminal est vide ou ne contient pas d'URLs YouTube valides. Le popup envoie `{ command: "install" }` sans le champ `urls`. Le host détecte l'absence du champ, lit `C:\Workspace\yt-dlp\urls.txt` depuis le disque et traite chaque ligne. Si le fichier est introuvable, une erreur explicite est renvoyée au popup.
 
 ---
 
@@ -129,7 +129,7 @@ Point d'entrée appelé directement par Chrome. Gère la résolution de Node.js 
 
 Toutes les tentatives et versions détectées sont journalisées dans `stdio.log`. Les erreurs du script Node.js sont également redirigées vers ce fichier.
 
-> ⚠️ Le chemin vers `host.js` est absolu (`C:\yt-dlp\host.js`). Toute erreur de résolution Node.js sera visible dans `stdio.log`.
+> ⚠️ Le chemin vers `host.js` est absolu (`C:\Workspace\yt-dlp\host.js`). Toute erreur de résolution Node.js sera visible dans `stdio.log`.
 
 ---
 
@@ -156,7 +156,7 @@ Vérifie la présence de `node_modules/` et lance `npm install --no-audit --no-f
 
 #### Étape 1 — Installation des outils
 
-Vérifie la présence de `yt-dlp.exe` (`C:\yt-dlp\`), `ffmpeg.exe`, `ffplay.exe` et `ffprobe.exe` (`C:\ffmpeg\bin\`). Pour chaque outil manquant :
+Vérifie la présence de `yt-dlp.exe` (`C:\Workspace\yt-dlp\`), `ffmpeg.exe`, `ffplay.exe` et `ffprobe.exe` (`C:\ffmpeg\bin\`). Pour chaque outil manquant :
 
 - `yt-dlp.exe` — téléchargé directement depuis GitHub Releases
 - `ffmpeg` / `ffprobe` / `ffplay` — téléchargés depuis `gyan.dev` (build `ffmpeg-release-essentials.zip`), extraits via `unzipper`, le `.zip` temporaire est supprimé après extraction
@@ -165,7 +165,7 @@ Les redirections HTTP sont gérées automatiquement. La progression est communiq
 
 #### Étape 2 — Lecture des URLs
 
-Utilise le champ `urls` du message si présent, sinon lit `C:\yt-dlp\urls.txt` (séparation `\r?\n`). Renvoie `NATIVE_DISCONNECT` avec une erreur explicite si le fichier est absent.
+Utilise le champ `urls` du message si présent, sinon lit `C:\Workspace\yt-dlp\urls.txt` (séparation `\r?\n`). Renvoie `NATIVE_DISCONNECT` avec une erreur explicite si le fichier est absent.
 
 #### Étape 3 — Téléchargement par URL
 
@@ -197,7 +197,7 @@ Pour chaque URL, avec `--cookies-from-browser firefox`, `--js-runtimes node` et 
 {
   "name": "com.example.ytdlp_installer",
   "description": "Install YT-DLP & Download MP3",
-  "path": "C:\\yt-dlp\\host.cmd",
+  "path": "C:\\Workspace\\yt-dlp\\host.cmd",
   "type": "stdio",
   "allowed_origins": [
     "chrome-extension://VOTRE_EXTENSION_ID/"
@@ -207,7 +207,7 @@ Pour chaque URL, avec `--cookies-from-browser firefox`, `--js-runtimes node` et 
 
 > 🔑 Remplacez `VOTRE_EXTENSION_ID` par l'ID réel (voir section 6). Le slash final est **obligatoire**.
 
-Sauvegardez ce fichier dans `C:\yt-dlp\`.
+Sauvegardez ce fichier dans `C:\Workspace\yt-dlp\`.
 
 ---
 
@@ -220,7 +220,7 @@ Chrome doit connaître le chemin vers le JSON de déclaration via le registre.
 1. `Win + R` → `regedit`
 2. Naviguer vers `HKEY_CURRENT_USER\SOFTWARE\Google\Chrome\NativeMessagingHosts`
 3. Créer une nouvelle clé : `com.example.ytdlp_installer`
-4. Modifier la valeur **(Par défaut)** : `C:\yt-dlp\com.example.ytdlp_installer.json`
+4. Modifier la valeur **(Par défaut)** : `C:\Workspace\yt-dlp\com.example.ytdlp_installer.json`
 
 ### Via un fichier `.reg`
 
@@ -228,7 +228,7 @@ Chrome doit connaître le chemin vers le JSON de déclaration via le registre.
 Windows Registry Editor Version 5.00
 
 [HKEY_CURRENT_USER\SOFTWARE\Google\Chrome\NativeMessagingHosts\com.example.ytdlp_installer]
-@="C:\\yt-dlp\\com.example.ytdlp_installer.json"
+@="C:\\Workspace\\yt-dlp\\com.example.ytdlp_installer.json"
 ```
 
 Double-cliquez sur le fichier pour l'appliquer.
@@ -238,7 +238,7 @@ Double-cliquez sur le fichier pour l'appliquer.
 ```powershell
 $regPath = "HKCU:\SOFTWARE\Google\Chrome\NativeMessagingHosts\com.example.ytdlp_installer"
 New-Item -Path $regPath -Force
-Set-ItemProperty -Path $regPath -Name "(Default)" -Value "C:\yt-dlp\com.example.ytdlp_installer.json"
+Set-ItemProperty -Path $regPath -Name "(Default)" -Value "C:\Workspace\yt-dlp\com.example.ytdlp_installer.json"
 ```
 
 ---
@@ -249,7 +249,7 @@ Set-ItemProperty -Path $regPath -Name "(Default)" -Value "C:\yt-dlp\com.example.
 
 1. Ouvrir Chrome → `chrome://extensions/`
 2. Activer **Mode développeur** (toggle en haut à droite)
-3. Cliquer **"Charger l'extension non empaquetée"** → sélectionner `C:\yt-dlp`
+3. Cliquer **"Charger l'extension non empaquetée"** → sélectionner `C:\Workspace\yt-dlp`
 4. L'ID s'affiche directement sous le nom de l'extension
 
 > L'ID est stable tant que vous rechargez depuis le même dossier. Aucun `.crx` ni `.pem` n'est généré en mode développeur.
@@ -257,7 +257,7 @@ Set-ItemProperty -Path $regPath -Name "(Default)" -Value "C:\yt-dlp\com.example.
 ### Empaqueter l'extension (distribution)
 
 1. Dans `chrome://extensions/`, cliquer **"Empaqueter l'extension"**
-2. *Dossier racine* → `C:\yt-dlp`
+2. *Dossier racine* → `C:\Workspace\yt-dlp`
 3. *Fichier de clé privée* → laisser **vide** pour la première fois (Chrome génère `extension.pem`)
 4. Pour les mises à jour suivantes → fournir le `extension.pem` existant pour conserver le même ID
 
@@ -273,8 +273,8 @@ openssl genrsa -out extension.pem 2048
 
 # Empaqueter
 "C:\Program Files\Google\Chrome\Application\chrome.exe" ^
-  --pack-extension="C:\yt-dlp" ^
-  --pack-extension-key="C:\yt-dlp\extension.pem"
+  --pack-extension="C:\Workspace\yt-dlp" ^
+  --pack-extension-key="C:\Workspace\yt-dlp\extension.pem"
 ```
 
 ---
@@ -286,7 +286,7 @@ Une fois l'ID connu, mettez à jour le JSON :
 ```json
 {
   "allowed_origins": [
-    "chrome-extension://kkkecnkcclgpmpemghnpldifblmmhepc/"
+    "chrome-extension://aodcfimahpickinnmefmpppnmmcjnmpc/"
   ]
 }
 ```
@@ -368,12 +368,12 @@ L'utilisateur active le mode développeur sur `chrome://extensions/` et glisse-d
 ## ✅ Checklist de déploiement
 
 - [ ] Node.js disponible (dans le PATH, via nvm, ou sera installé automatiquement en v22.23.3 par `host.cmd`)
-- [ ] `host.cmd` pointe vers `C:\yt-dlp\host.js` avec un chemin absolu
-- [ ] `com.example.ytdlp_installer.json` présent dans `C:\yt-dlp\`
+- [ ] `host.cmd` pointe vers `C:\Workspace\yt-dlp\host.js` avec un chemin absolu
+- [ ] `com.example.ytdlp_installer.json` présent dans `C:\Workspace\yt-dlp\`
 - [ ] Clé de registre créée sous `HKCU\...\NativeMessagingHosts\com.example.ytdlp_installer`
 - [ ] Extension chargée depuis `chrome://extensions/` (mode développeur)
 - [ ] ID de l'extension copié et renseigné dans `allowed_origins` du JSON
-- [ ] `node_modules/` présent dans `C:\yt-dlp\` (ou généré automatiquement au premier lancement)
+- [ ] `node_modules/` présent dans `C:\Workspace\yt-dlp\` (ou généré automatiquement au premier lancement)
 - [ ] Test Scan : ouvrir une playlist YouTube → cliquer Scan → URLs détectées dans le terminal
 - [ ] Test Download : cliquer Download → vérifier `downloads/` et `host.log`
 - [ ] En cas d'erreur Node.js : vérifier que `node` est bien dans le PATH système (pas seulement utilisateur)
@@ -390,7 +390,7 @@ L'utilisateur active le mode développeur sur `chrome://extensions/` et glisse-d
 | Téléchargement bloqué sur une URL | Vidéo privée ou restriction géographique | Consulter `host.log` pour le détail de l'erreur yt-dlp |
 | `NATIVE_DISCONNECT` sans message | `host.cmd` introuvable ou erreur de registre | Vérifier le chemin dans le JSON et la clé de registre |
 | Fichier MP3 absent après téléchargement | Validation ffprobe échouée | Consulter `host.log` → le fichier a été supprimé car invalide |
-| Tous les téléchargements échouent | yt-dlp n'est pas à jour | Ouvrir Powershell ou l'Invite de commandes et lancer `C:\yt-dlp\yt-dlp.exe -U` |
+| Tous les téléchargements échouent | yt-dlp n'est pas à jour | Ouvrir Powershell ou l'Invite de commandes et lancer `C:\Workspace\yt-dlp\yt-dlp.exe -U` |
 
 La solution est parfois de rafraîchir la page ou bien de fermer le navigateur, la fenêtre ou l'onglet complètement puis de réessayer.
 Pour arrêter le téléchargement global, il est préférable de fermer le navigateur puis la session soit, si ce n'est pas suffisant, de redémarrer le PC.

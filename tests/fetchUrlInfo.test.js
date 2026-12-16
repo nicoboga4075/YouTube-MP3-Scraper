@@ -12,7 +12,7 @@ test("fetchUrlInfo", async (t) => {
                 return { stdout: "{\"id\":\"T6oZEzwd0vw\"}" };
             }
         });
-        assert.equal(await host.fetchUrlInfo("C:\\yt-dlp\\yt-dlp.exe", "https://www.youtube.com/watch?v=T6oZEzwd0vw"), "{\"id\":\"T6oZEzwd0vw\"}");
+        assert.equal(await host.fetchUrlInfo("C:\\Workspace\\yt-dlp\\yt-dlp.exe", "https://www.youtube.com/watch?v=T6oZEzwd0vw"), "{\"id\":\"T6oZEzwd0vw\"}");
     });
 
     await t.test("raises maxBuffer above the 1 MiB default for large metadata", async (t) => {
@@ -23,7 +23,7 @@ test("fetchUrlInfo", async (t) => {
                 return { stdout: "{}" };
             }
         });
-        await host.fetchUrlInfo("C:\\yt-dlp\\yt-dlp.exe", "https://www.youtube.com/watch?v=T6oZEzwd0vw");
+        await host.fetchUrlInfo("C:\\Workspace\\yt-dlp\\yt-dlp.exe", "https://www.youtube.com/watch?v=T6oZEzwd0vw");
         assert.ok(options.maxBuffer > 1024 * 1024);
     });
 });

@@ -35,7 +35,7 @@ function execFileFor(byTitle) {
             return { stdout: musicInfo(byTitle[url] ?? "Song") };
         }
         if (args.includes("--audio-format")) {
-            return { stdout: "C:\\yt-dlp\\downloads\\Song.mp3\n" };
+            return { stdout: "C:\\Workspace\\yt-dlp\\downloads\\Song.mp3\n" };
         }
         if (args.includes("-show_streams")) {
             return { stdout: JSON.stringify({ streams: [{ codec_type: "audio" }] }) };

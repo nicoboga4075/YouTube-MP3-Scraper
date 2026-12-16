@@ -1,7 +1,7 @@
 const https = require("node:https");
 const fs = require("node:fs");
 const path = require("node:path");
-const ytDlpDir = String.raw`C:\yt-dlp`;
+const ytDlpDir = String.raw`C:\Workspace\yt-dlp`;
 const ffmpegBinDir = String.raw`C:\ffmpeg\bin`;
 const logFile = path.join(ytDlpDir, "host.log");
 const urlsFile = path.join(ytDlpDir, "urls.txt");

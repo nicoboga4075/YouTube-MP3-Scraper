@@ -33,7 +33,7 @@ No linter is configured.
 
 - Node.js of `.nvmrc` (22.23.3; 20 or later works), then `npm ci`.
 - Always use an LTS version of Node.js for the builds and the tests (`.nvmrc`, the GitHub workflows, `host.cmd`), never a Current (odd) release; Node 20, past its end of life, stays in the CI build matrix as `lts/iron` (its last LTS release, 20.20.2) for backward compatibility only.
-- Windows only: `host.cmd`, `host.js` and `com.example.ytdlp_installer.json` hard-code `C:\yt-dlp` and `C:\ffmpeg\bin`.
+- Windows only: `host.cmd`, `host.js` and `com.example.ytdlp_installer.json` hard-code `C:\Workspace\yt-dlp` and `C:\ffmpeg\bin`.
 - `npm run build`, then load the folder unpacked from `chrome://extensions` (Developer mode).
 - Native host registration: the registry key `HKCU\Software\Google\Chrome\NativeMessagingHosts\com.example.ytdlp_installer` points to `com.example.ytdlp_installer.json`, whose `allowed_origins` must match the extension ID.
 - Firefox must be installed and signed in to YouTube: yt-dlp reads its cookies (`--cookies-from-browser firefox`).
@@ -45,11 +45,11 @@ Message chain: `popup.js` ⇄ `background.js` ⇄ `host.cmd` → `host.js`.
 
 - **`popup.js`** — UI. Opens a long-lived port `chrome.runtime.connect({name:"popup"})`, sends `handcheck`, then `{command:"install", urls?}`. Scan injects a function via `chrome.scripting.executeScript`: it cannot capture popup variables (inputs go through `args`, results come back via the return value). Three download modes: the active `/watch?v=` tab, the URLs of a Scan sent in memory, or (no `urls` field) `urls.txt` read by the host.
 - **`background.js`** — service worker, a plain relay. Opens a fresh `connectNative("com.example.ytdlp_installer")` on each `install` and forwards host messages unchanged; emits `NATIVE_DISCONNECT` on disconnect.
-- **`host.cmd`** — resolves Node (PATH → nvm → portable 22.23.3 download), logs to `stdio.log`, launches `C:\yt-dlp\host.js` (absolute path).
+- **`host.cmd`** — resolves Node (PATH → nvm → portable 22.23.3 download), logs to `stdio.log`, launches `C:\Workspace\yt-dlp\host.js` (absolute path).
 - **`host.js`** — all the business logic:
   - Native Messaging protocol: frames are a 4-byte LE length prefix + JSON (`readFramedMessage`, `sendResponse`). `processChunk` accumulates stdin chunks and serializes handling through the `messageQueue` promise.
   - **stdout is reserved for the protocol**: all diagnostics go through `log()` → `host.log`. A `console.log` to stdout would corrupt the stream.
-  - `handleInstallCommand`: installs yt-dlp/ffmpeg/ffplay/ffprobe if missing (`C:\yt-dlp`, `C:\ffmpeg\bin`) → `resolveUrls` (message `urls` field, else `urls.txt`) → sequential `processUrl`.
+  - `handleInstallCommand`: installs yt-dlp/ffmpeg/ffplay/ffprobe if missing (`C:\Workspace\yt-dlp`, `C:\ffmpeg\bin`) → `resolveUrls` (message `urls` field, else `urls.txt`) → sequential `processUrl`.
   - `processUrl`: `--dump-json` → `isMusicFile` (Music category, otherwise title/channel/tags/description heuristics and duration < 10 min) → skip if the `.mp3` already exists → download → `ffprobe` validation. Errors are classified by `isNonFatalError` (substring patterns in yt-dlp messages): non-fatal = move to next URL, fatal = stop.
   - Message types sent: `DOWNLOAD_START|DONE|SKIPPED|ERROR`, `NATIVE_DISCONNECT`, and free-form `{message: ...}` (including `ALL_TOOLS_INSTALLED`). Changing a type requires updating `popup.js`.
   - Startup side effects are guarded by `require.main === module`; every function is exported for tests.

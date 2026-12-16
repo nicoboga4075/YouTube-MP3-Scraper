@@ -47,7 +47,7 @@ test("processChunk", async (t) => {
                     if (dumpJsonCalls === 1) throw new Error("ECONNRESET");
                     return { stdout: musicInfo("Song B") };
                 }
-                if (args.includes("--audio-format")) return { stdout: "C:\\yt-dlp\\downloads\\Song B.mp3\n" };
+                if (args.includes("--audio-format")) return { stdout: "C:\\Workspace\\yt-dlp\\downloads\\Song B.mp3\n" };
                 if (args.includes("-show_streams")) return { stdout: JSON.stringify({ streams: [{ codec_type: "audio" }] }) };
                 throw new Error("unexpected execFile call");
             }
@@ -75,7 +75,7 @@ test("processChunk", async (t) => {
             existsSync: toolsAlreadyInstalledExistsSync(),
             execFile: async (file, args) => {
                 if (args.includes("--dump-json")) return { stdout: musicInfo("Song") };
-                if (args.includes("--audio-format")) return { stdout: "C:\\yt-dlp\\downloads\\Song.mp3\n" };
+                if (args.includes("--audio-format")) return { stdout: "C:\\Workspace\\yt-dlp\\downloads\\Song.mp3\n" };
                 if (args.includes("-show_streams")) return { stdout: JSON.stringify({ streams: [{ codec_type: "audio" }] }) };
                 throw new Error("unexpected execFile call");
             }
