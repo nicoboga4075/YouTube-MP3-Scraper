@@ -115,7 +115,7 @@ Start every commit message with the emoji from [gitmoji.dev](https://gitmoji.dev
 - `📝 Document ...` for documentation
 - `🔧 Configure ...` for configuration files
 
-One emoji per commit: pick the one for the main intent of the change. The `Release vX.Y.Z` commits created by `npm run release` keep their format, since `auto-changelog` excludes them through `ignoreCommitPattern: "^Release v"`.
+One emoji per commit: pick the one for the main intent of the change. The commits created by `npm run release` are named `🔖 Release vX.Y.Z`; `auto-changelog` excludes them through `ignoreCommitPattern: "^(🔖 )?Release v"`.
 
 Pull request titles follow the same rule: the gitmoji of the main change, then the title. Dependabot gets `⬆️` from the `commit-message` prefix of `.github/dependabot.yml`.
 
