@@ -67,7 +67,7 @@ Message chain: `popup.js` ⇄ `background.js` ⇄ `host.cmd` → `host.js`.
 - One branch, `main`. Commit only when asked, and never push until asked.
 - `origin` is GitHub (`nicoboga4075/YouTube-MP3-Scraper`); Dependabot opens daily npm update PRs.
 - Each push and PR to `main` runs `.github/workflows/node.js.yml`: the `build` job runs `npm ci --ignore-scripts`, build and tests on `lts/iron`, `lts/jod` and `lts/krypton`; then the `coverage` job, on the Node.js of `.nvmrc`, writes the coverage to the job summary and uploads it to Codecov (OIDC). SonarCloud uses automatic analysis (`.sonarcloud.properties`).
-- `.github/workflows/update-ytdlp.yml` runs daily at 8:00 UTC and opens a PR bumping `package.json#ytdlpVersion`; the field is informational (the host always downloads the latest yt-dlp release).
+- `.github/workflows/update-ytdlp.yml` runs on the first day of every month at 8:00 UTC (or on demand) and opens a PR updating `yt-dlp.exe`, checked against the published `SHA2-256SUMS`, together with `package.json#ytdlpVersion`. The host downloads the latest release only when `yt-dlp.exe` is missing.
 - Releases: `npm run release` (see "Commands").
 
 ## Tests
@@ -85,7 +85,7 @@ Drive `execFile` behavior by inspecting the arguments (`--dump-json`, `-show_str
 - `extension.pem` (signing key) and `extension.crx` are git-ignored: never commit, copy or share them.
 - `com.example.ytdlp_installer.json` pins the allowed extension ID: changing it breaks the native host for the installed extension.
 - `host.js` downloads and writes executables (yt-dlp, ffmpeg): any tool URL or path change needs care (HTTPS only, official sources).
-- `yt-dlp.exe` is tracked but is a third-party binary: do not modify it.
+- `yt-dlp.exe` is tracked but is a third-party binary: do not modify it, only replace it with an official release (the workflow above, or `yt-dlp.exe -U`).
 - `host.log`, `stdio.log`, `urls.txt` and `downloads/` are local runtime artifacts, git-ignored; `downloads/` holds the user's MP3s, never delete it.
 - Never edit `dist/` (generated) or hand-edit the version in `popup.html` and `CHANGELOG.md` (written by `npm run release`).
 

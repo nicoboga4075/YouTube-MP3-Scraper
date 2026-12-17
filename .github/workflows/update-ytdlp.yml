@@ -6,7 +6,7 @@ permissions:
 
 on:
   schedule:
-    - cron: '0 8 * * *'  # min hour day month weekday | Every day at 8:00 UTC
+    - cron: '0 8 1 * *'  # min hour day month weekday | First day of every month at 8:00 UTC
   workflow_dispatch:
 
 jobs:
@@ -58,6 +58,17 @@ jobs:
         run: |
           jq '.ytdlpVersion = "${{ steps.latest.outputs.version }}"' package.json > tmp.json
           mv tmp.json package.json
+      # 📥 Download the new binary and check it against the published checksum
+      - name: Update yt-dlp.exe
+        if: steps.compare.outputs.update == 'true'
+        env:
+          VERSION: ${{ steps.latest.outputs.version }}
+        run: |
+          set -euo pipefail
+          BASE_URL="https://github.com/yt-dlp/yt-dlp/releases/download/$VERSION"
+          curl -fsSL --retry 3 -o yt-dlp.exe "$BASE_URL/yt-dlp.exe"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/SHA2-256SUMS" "$BASE_URL/SHA2-256SUMS"
+          grep -E ' [ *]?yt-dlp\.exe$' "$RUNNER_TEMP/SHA2-256SUMS" | sha256sum --check --strict -
       # 🚀 Create PR
       - name: Create Pull Request
         if: steps.compare.outputs.update == 'true'
