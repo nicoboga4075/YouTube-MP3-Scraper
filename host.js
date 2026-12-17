@@ -263,7 +263,7 @@ async function downloadAudio(ytDlpPath, ffmpegPath, url, urlTitle, urlArtist, ur
             "--js-runtimes", "node",
             "--concurrent-fragments", "5",
             "--throttled-rate", "100K",
-            "--format", "bv*+ba/b",
+            "--format", "ba/b",
             "-x",
             "--audio-format", "mp3",
             "--audio-quality", "0",
