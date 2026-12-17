@@ -66,8 +66,8 @@ jobs:
         run: |
           set -euo pipefail
           BASE_URL="https://github.com/yt-dlp/yt-dlp/releases/download/$VERSION"
-          curl -fsSL --retry 3 -o yt-dlp.exe "$BASE_URL/yt-dlp.exe"
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/SHA2-256SUMS" "$BASE_URL/SHA2-256SUMS"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 -o yt-dlp.exe "$BASE_URL/yt-dlp.exe"
+          curl --proto '=https' --tlsv1.2 -fsSL --retry 3 -o "$RUNNER_TEMP/SHA2-256SUMS" "$BASE_URL/SHA2-256SUMS"
           grep -E ' [ *]?yt-dlp\.exe$' "$RUNNER_TEMP/SHA2-256SUMS" | sha256sum --check --strict -
       # 🚀 Create PR
       - name: Create Pull Request
