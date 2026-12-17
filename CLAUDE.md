@@ -25,7 +25,7 @@ CI runs on GitHub Actions, with Codecov for coverage and SonarCloud for quality.
 | `node --test tests/processUrl.test.js` | One test file; add `--test-name-pattern="skips a non-music"` for one case |
 | `npm run test:coverage` | c8 → `coverage/lcov.info` + text summary |
 | `npm run changelog` | Regenerate `CHANGELOG.md` |
-| `npm run release -- [patch\|minor\|major\|x.y.z]` | Bump the version, regenerate `CHANGELOG.md` via `auto-changelog` (template `changelog.hbs`), run `update-version.js` (version and date in `popup.html`, section date in `CHANGELOG.md`), then **commit, tag and push**. Never run it unless asked |
+| `npm run release -- [patch\|minor\|major\|x.y.z]` | Bump the version, regenerate `CHANGELOG.md` via `auto-changelog` (template `changelog.hbs`), run `update-version.js` (version and date in `popup.html`, version in `manifest.json`, section date in `CHANGELOG.md`), then **commit, tag and push**. Never run it unless asked |
 
 No linter is configured.
 
@@ -87,7 +87,7 @@ Drive `execFile` behavior by inspecting the arguments (`--dump-json`, `-show_str
 - `host.js` downloads and writes executables (yt-dlp, ffmpeg): any tool URL or path change needs care (HTTPS only, official sources).
 - `yt-dlp.exe` is tracked but is a third-party binary: do not modify it, only replace it with an official release (the workflow above, or `yt-dlp.exe -U`).
 - `host.log`, `stdio.log`, `urls.txt` and `downloads/` are local runtime artifacts, git-ignored; `downloads/` holds the user's MP3s, never delete it.
-- Never edit `dist/` (generated) or hand-edit the version in `popup.html` and `CHANGELOG.md` (written by `npm run release`).
+- Never edit `dist/` (generated) or hand-edit the version in `popup.html`, `manifest.json` and `CHANGELOG.md` (written by `npm run release`).
 
 ## Glossary
 
