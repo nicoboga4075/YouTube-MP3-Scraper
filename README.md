@@ -169,7 +169,7 @@ Utilise le champ `urls` du message si présent, sinon lit `C:\Workspace\yt-dlp\u
 
 #### Étape 3 — Téléchargement par URL
 
-Pour chaque URL, avec `--cookies-from-browser firefox`, `--js-runtimes node` et `--extractor-args youtube:player_client=android,web` :
+Pour chaque URL, avec `--cookies-from-browser firefox` et `--js-runtimes node` :
 
 1. `yt-dlp --dump-json` — récupère les métadonnées (titre, durée, catégories, artiste, album, genre) sans télécharger
 2. Filtre : les vidéos sans catégorie `Music` sont ignorées → `DOWNLOAD_SKIPPED`

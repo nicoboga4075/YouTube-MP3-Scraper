@@ -261,7 +261,6 @@ async function downloadAudio(ytDlpPath, ffmpegPath, url, urlTitle, urlArtist, ur
             "--no-playlist",
             "--encoding", "utf-8",
             "--js-runtimes", "node",
-            "--extractor-args", "youtube:player_client=android,web",
             "--concurrent-fragments", "5",
             "--throttled-rate", "100K",
             "--format", "bv*+ba/b",
@@ -299,7 +298,6 @@ async function fetchUrlInfo(ytDlpPath, url) {
             "--no-playlist",
             "--encoding", "utf-8",
             "--js-runtimes", "node",
-            "--extractor-args", "youtube:player_client=android,web",
             url
         ],
         {
